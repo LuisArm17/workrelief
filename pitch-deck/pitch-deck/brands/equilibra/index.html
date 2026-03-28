@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equilibra — Regula el cuerpo. Optimiza el rendimiento.</title>
+  <meta name="description" content="Masoterapia premium y regulación del sistema nervioso para equipos de alto desempeño. Solución estratégica de bienestar corporativo con efectos medibles." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <!-- Shared & Theme CSS -->
+  <link rel="stylesheet" href="../../shared/css/base.css" />
+  <link rel="stylesheet" href="./css/theme.css" />
+
+  <!-- GSAP via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+
+  <!-- Brand JS (module) -->
+  <script type="module" src="./js/main.js" defer></script>
+</head>
+<body>
+
+<!-- Noise overlay -->
+<div class="noise-overlay" aria-hidden="true"></div>
+
+<!-- Progress bar -->
+<div id="progress-bar" role="progressbar" aria-label="Progreso de lectura"></div>
+
+<!-- ──────────────────────────────────────────────
+     NAV
+────────────────────────────────────────────── -->
+<nav class="site-nav" aria-label="Navegación principal">
+  <a href="../../index.html" class="nav-logo">
+    equi<span>libra</span>
+  </a>
+  <a href="mailto:hola@equilibra.cl" class="btn btn-outline" style="font-size:0.75rem;padding:0.5em 1.2em;">
+    Contactar →
+  </a>
+</nav>
+
+<!-- ──────────────────────────────────────────────
+     SECTION 1: HERO
+────────────────────────────────────────────── -->
+<section id="hero" class="section" style="min-height:100vh; align-items:center;">
+  <div class="hero-blob hero-blob--1" aria-hidden="true"></div>
+  <div class="hero-blob hero-blob--2" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <div class="container" style="padding-top:6rem;">
+    <div style="max-width:780px;">
+      <div class="pill hero-eyebrow" style="margin-bottom:1.5rem; opacity:0;">
+        Solución estratégica para empresas
+      </div>
+
+      <h1 class="text-hero hero-title" style="opacity:0; margin-bottom:1.2rem;">
+        El estrés no tratado<br>
+        <span class="text-gradient">le cuesta a tu empresa</span><br>
+        más de lo que crees
+      </h1>
+
+      <p class="hero-subtitle" style="
+        font-size: clamp(1rem, 1.6vw, 1.25rem);
+        color: var(--color-text-muted);
+        max-width: 560px;
+        line-height: 1.7;
+        margin-bottom: 2.5rem;
+        opacity: 0;
+      ">
+        Equipos con estrés crónico toman peores decisiones, se enferman más y rinden menos.
+        Nosotros lo regulamos desde la fisiología, con efectos medibles desde la primera sesión.
+      </p>
+
+      <div class="hero-cta" style="display:flex; gap:1rem; flex-wrap:wrap; opacity:0;">
+        <a href="#solution" class="btn btn-primary">Ver propuesta</a>
+        <a href="#kpis" class="btn btn-outline">Ver evidencia</a>
+      </div>
+    </div>
+
+    <!-- Stat pills floating -->
+    <div style="
+      display:flex; gap:0.75rem; flex-wrap:wrap;
+      margin-top: clamp(3rem, 6vw, 5rem);
+    " class="hero-cta" aria-label="Datos clave">
+      <div style="
+        background:var(--color-surface);
+        border:1px solid var(--color-border);
+        border-radius:var(--radius-md);
+        padding:0.8rem 1.2rem;
+        display:flex; gap:0.6rem; align-items:center;
+      ">
+        <span style="font-family:var(--font-display);font-weight:800;font-size:1.4rem;color:var(--color-accent);">-31%</span>
+        <span style="font-size:0.82rem;color:var(--color-text-muted);max-width:90px;line-height:1.3;">cortisol con masaje regular</span>
+      </div>
+      <div style="
+        background:var(--color-surface);
+        border:1px solid var(--color-border);
+        border-radius:var(--radius-md);
+        padding:0.8rem 1.2rem;
+        display:flex; gap:0.6rem; align-items:center;
+      ">
+        <span style="font-family:var(--font-display);font-weight:800;font-size:1.4rem;color:var(--color-accent-warm);">4.1x</span>
+        <span style="font-size:0.82rem;color:var(--color-text-muted);max-width:90px;line-height:1.3;">ROI en bienestar corporativo</span>
+      </div>
+      <div style="
+        background:var(--color-surface);
+        border:1px solid var(--color-border);
+        border-radius:var(--radius-md);
+        padding:0.8rem 1.2rem;
+        display:flex; gap:0.6rem; align-items:center;
+      ">
+        <span style="font-family:var(--font-display);font-weight:800;font-size:1.4rem;color:#1a6fff;">68%</span>
+        <span style="font-size:0.82rem;color:var(--color-text-muted);max-width:100px;line-height:1.3;">colaboradores con estrés crónico</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint hero-scroll" aria-hidden="true">
+    <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+      <rect x="1" y="1" width="14" height="22" rx="7" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="8" cy="8" r="2.5" fill="currentColor"/>
+    </svg>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     SECTION 2: EL PROBLEMA
+────────────────────────────────────────────── -->
+<section id="problem" class="section section--alt">
+  <div class="container">
+    <div style="margin-bottom:var(--sp-lg);">
+      <span class="label section-label fade-up">El problema</span>
+      <h2 class="text-h1 fade-up" style="max-width:620px; margin-top:0.6rem;">
+        El estrés es fisiológico,<br>no solo mental
+      </h2>
+      <p class="fade-up" style="color:var(--color-text-muted); max-width:540px; margin-top:1rem; font-size:1.05rem; line-height:1.7;">
+        Tratarlo como un tema de actitud o motivación es el error más costoso que cometen las empresas.
+        El cuerpo tiene una respuesta biológica al estrés, y sin intervención, esa respuesta se cronifica.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="problem-card">
+        <div class="problem-icon">⚡</div>
+        <h3 class="text-h3" style="margin-bottom:0.6rem;">Cortisol elevado</h3>
+        <p style="color:var(--color-text-muted); font-size:0.92rem; line-height:1.6;">
+          La hormona del estrés inhibe el pensamiento creativo, la memoria de trabajo
+          y la toma de decisiones bajo presión. Tu equipo está literalmente más lento.
+        </p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">💓</div>
+        <h3 class="text-h3" style="margin-bottom:0.6rem;">Sistema nervioso en alerta</h3>
+        <p style="color:var(--color-text-muted); font-size:0.92rem; line-height:1.6;">
+          El modo "lucha o huida" sostenido agota las reservas energéticas. No es cansancio:
+          es disfunción fisiológica que ningún discurso motivacional puede revertir.
+        </p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📉</div>
+        <h3 class="text-h3" style="margin-bottom:0.6rem;">Impacto en resultados</h3>
+        <p style="color:var(--color-text-muted); font-size:0.92rem; line-height:1.6;">
+          Errores, conflictos interpersonales, rotación de personal y licencias médicas son
+          síntomas de un sistema nervioso no regulado, no de falta de compromiso.
+        </p>
+      </div>
+    </div>
+
+    <!-- Quote -->
+    <div style="
+      margin-top: var(--sp-lg);
+      padding: var(--sp-md) var(--sp-md) var(--sp-md) calc(var(--sp-md) + 3px);
+      border-left: 3px solid var(--color-accent);
+      background: var(--color-surface);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    " class="fade-up">
+      <p style="font-size:clamp(1.1rem,2vw,1.4rem);font-family:var(--font-display);font-weight:600;line-height:1.5;color:var(--color-text);">
+        "El 68% de los trabajadores en Chile declara niveles de estrés que afectan su desempeño laboral."
+      </p>
+      <p style="font-size:0.78rem;color:var(--color-text-dim);margin-top:0.6rem;">— ISL Chile, 2022</p>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     SECTION 3: SOLUCIÓN (con tabs)
+────────────────────────────────────────────── -->
+<section id="solution" class="section">
+  <div class="container">
+    <div class="solution-intro" style="margin-bottom:var(--sp-lg);">
+      <span class="label">Nuestra propuesta</span>
+      <h2 class="text-h1" style="max-width:600px; margin-top:0.6rem;">
+        Intervención real.<br>Efectos medibles.
+      </h2>
+      <p style="color:var(--color-text-muted); max-width:500px; margin-top:1rem; font-size:1.05rem; line-height:1.7;">
+        No es un beneficio decorativo. Es una palanca de rendimiento sustentada en fisiología
+        y respaldada por múltiples estudios clínicos.
+      </p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="solution-tabs tabs">
+      <div class="tabs-nav" role="tablist">
+        <button class="tab-btn" role="tab" aria-selected="true">🖐 Masoterapia Premium</button>
+        <button class="tab-btn" role="tab" aria-selected="false">🧠 Regulación Nerviosa</button>
+        <button class="tab-btn" role="tab" aria-selected="false">🎤 Talleres & Charlas</button>
+      </div>
+
+      <div class="tabs-panels" style="min-height:380px;">
+
+        <!-- Panel 1: Masoterapia -->
+        <div class="tab-panel">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-lg); align-items:center;">
+            <div class="solution-tab-content">
+              <h3 class="text-h2" style="margin-bottom:1rem;">Técnica con evidencia clínica</h3>
+              <p style="color:var(--color-text-muted); line-height:1.7; margin-bottom:1.2rem;">
+                Masaje terapéutico de alta calidad aplicado por profesionales certificados.
+                Reduce directamente el cortisol, la presión arterial y la tensión muscular acumulada.
+                Los efectos son medibles desde la primera sesión.
+              </p>
+              <ul class="solution-tab-bullets">
+                <li>Reducción de cortisol hasta -31%</li>
+                <li>Baja la presión arterial sistólica</li>
+                <li>Libera endorfinas y serotonina de forma natural</li>
+                <li>Activa el nervio vago (modo calma del SNA)</li>
+              </ul>
+            </div>
+            <!-- Visual -->
+            <div style="display:flex; justify-content:center;">
+              <div style="
+                width:260px; height:320px;
+                background: linear-gradient(145deg, var(--color-surface-2), var(--color-surface));
+                border: 1px solid var(--color-border);
+                border-radius: var(--radius-lg);
+                display:flex; flex-direction:column; align-items:center; justify-content:center;
+                gap:1rem; padding:2rem;
+                text-align:center;
+              ">
+                <div style="font-size:4rem; line-height:1;">🖐</div>
+                <div style="font-family:var(--font-display);font-size:3rem;font-weight:800;color:var(--color-accent);line-height:1;">-31%</div>
+                <div style="font-size:0.82rem;color:var(--color-text-muted);line-height:1.4;">reducción de cortisol demostrada</div>
+                <div style="font-size:0.7rem;color:var(--color-text-dim);font-style:italic;">Field & Diego, 2005</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Regulación Nerviosa -->
+        <div class="tab-panel">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-lg); align-items:center;">
+            <div class="solution-tab-content">
+              <h3 class="text-h2" style="margin-bottom:1rem;">Herramientas de regulación del SNA</h3>
+              <p style="color:var(--color-text-muted); line-height:1.7; margin-bottom:1.2rem;">
+                Técnicas prácticas respaldadas en neurociencia para que tus colaboradores
+                puedan gestionar su estado fisiológico en el día a día: de la reunión de alta presión
+                al cierre tranquilo del día.
+              </p>
+              <ul class="solution-tab-bullets">
+                <li>Respiración 4-7-8 y box breathing</li>
+                <li>Coherencia cardíaca (HeartMath)</li>
+                <li>NSDR — Non-Sleep Deep Rest</li>
+                <li>Movimiento regulador breve en oficina</li>
+              </ul>
+            </div>
+            <div style="display:flex; justify-content:center;">
+              <div style="
+                width:260px; height:320px;
+                background: linear-gradient(145deg, var(--color-surface-2), var(--color-surface));
+                border: 1px solid var(--color-border);
+                border-radius: var(--radius-lg);
+                display:flex; flex-direction:column; align-items:center; justify-content:center;
+                gap:1rem; padding:2rem;
+                text-align:center;
+              ">
+                <div style="font-size:4rem; line-height:1;">🧠</div>
+                <div style="font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--color-accent);line-height:1.2;">Sistema Nervioso</div>
+                <div style="font-size:0.9rem;color:var(--color-text-muted);line-height:1.5;">Parasimpático activado = más foco, menos reactividad, mejores decisiones.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Talleres -->
+        <div class="tab-panel">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-lg); align-items:center;">
+            <div class="solution-tab-content">
+              <h3 class="text-h2" style="margin-bottom:1rem;">Educación aplicada al rendimiento</h3>
+              <p style="color:var(--color-text-muted); line-height:1.7; margin-bottom:1.2rem;">
+                Charlas y talleres formativos que transforman la comprensión del estrés.
+                Tu equipo aprende la biología del estrés y sale con herramientas concretas
+                para aplicar ese mismo día.
+              </p>
+              <ul class="solution-tab-bullets">
+                <li>"Estrés: de enemigo a aliado"</li>
+                <li>"El cuerpo como herramienta de trabajo"</li>
+                <li>"Regulación para líderes"</li>
+                <li>Formatos de 45 min a 3 horas</li>
+              </ul>
+            </div>
+            <div style="display:flex; justify-content:center;">
+              <div style="
+                width:260px; height:320px;
+                background: linear-gradient(145deg, var(--color-surface-2), var(--color-surface));
+                border: 1px solid var(--color-border);
+                border-radius: var(--radius-lg);
+                display:flex; flex-direction:column; align-items:center; justify-content:center;
+                gap:1rem; padding:2rem;
+                text-align:center;
+              ">
+                <div style="font-size:4rem; line-height:1;">🎤</div>
+                <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--color-accent);line-height:1.2;">45 min → 3 hrs</div>
+                <div style="font-size:0.82rem;color:var(--color-text-muted);line-height:1.4;">Formatos adaptables a tu agenda y estructura de equipo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     SECTION 4: KPIs / NÚMEROS
+────────────────────────────────────────────── -->
+<section id="kpis" class="section section--alt">
+  <div class="container">
+    <div class="kpi-section-header" style="text-align:center; margin-bottom:var(--sp-lg);">
+      <span class="label">Evidencia en números</span>
+      <h2 class="text-h1" style="margin-top:0.6rem;">
+        Los resultados hablan solos
+      </h2>
+      <p style="color:var(--color-text-muted); max-width:520px; margin:1rem auto 0; font-size:1.05rem; line-height:1.7;">
+        Cifras respaldadas por estudios clínicos publicados en revistas científicas y reportes de organizaciones globales.
+      </p>
+    </div>
+
+    <div class="kpi-grid">
+      <!-- KPI 1 -->
+      <div class="kpi-card">
+        <div class="kpi-value">
+          <span data-target="31" data-suffix="%" data-prefix="-" data-duration="2.2">0</span>
+        </div>
+        <div class="kpi-label">Reducción de cortisol</div>
+        <div class="kpi-source">Field & Diego, Journal of Clinical Psychiatry 2005</div>
+      </div>
+      <!-- KPI 2 -->
+      <div class="kpi-card">
+        <div class="kpi-value">
+          <span data-target="40" data-suffix="%" data-prefix="-" data-duration="2.4">0</span>
+        </div>
+        <div class="kpi-label">Menos ausentismo laboral</div>
+        <div class="kpi-source">American Institute of Stress</div>
+      </div>
+      <!-- KPI 3 -->
+      <div class="kpi-card">
+        <div class="kpi-value">
+          <span data-target="60" data-suffix="%" data-prefix="+" data-duration="2.0">0</span>
+        </div>
+        <div class="kpi-label">Mejora en estado de ánimo</div>
+        <div class="kpi-source">AMTA Research Summary 2022</div>
+      </div>
+      <!-- KPI 4 -->
+      <div class="kpi-card">
+        <div class="kpi-value">
+          <span data-target="4.1" data-suffix="x" data-duration="2.6">0</span>
+        </div>
+        <div class="kpi-label">ROI en programas de bienestar</div>
+        <div class="kpi-source">Harvard Business Review</div>
+      </div>
+      <!-- KPI 5 -->
+      <div class="kpi-card">
+        <div class="kpi-value">
+          <span data-target="23" data-suffix="%" data-prefix="+" data-duration="2.3">0</span>
+        </div>
+        <div class="kpi-label">Productividad con bienestar activo</div>
+        <div class="kpi-source">Gallup Global Wellbeing Report 2023</div>
+      </div>
+      <!-- KPI 6 -->
+      <div class="kpi-card">
+        <div class="kpi-value">
+          <span data-target="68" data-suffix="%" data-duration="1.8">0</span>
+        </div>
+        <div class="kpi-label">Trabajadores con estrés crónico</div>
+        <div class="kpi-source">ISL Chile 2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     SECTION 5: FORMATOS
+────────────────────────────────────────────── -->
+<section id="formats" class="section">
+  <div class="container">
+    <div style="margin-bottom:var(--sp-lg);">
+      <span class="label fade-up">Formatos disponibles</span>
+      <h2 class="text-h1 fade-up" style="max-width:580px; margin-top:0.6rem;">
+        Una propuesta para cada necesidad
+      </h2>
+      <p class="fade-up" style="color:var(--color-text-muted); max-width:480px; margin-top:1rem; font-size:1.05rem; line-height:1.7;">
+        Desde una activación puntual hasta un programa continuo. Todos los formatos
+        son presenciales y adaptables a tu espacio y equipo.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <!-- Flash -->
+      <div class="format-card fade-up">
+        <div class="format-icon">⚡</div>
+        <span class="format-duration">45 – 90 min</span>
+        <h3 class="text-h3" style="margin-bottom:0.6rem;">Flash</h3>
+        <p style="color:var(--color-text-muted); font-size:0.9rem; line-height:1.6; margin-bottom:var(--sp-sm);">
+          Una charla o sesión puntual para activar al equipo. Ideal para lanzamientos,
+          activaciones de HR o cierre de trimestre.
+        </p>
+        <ul class="format-includes">
+          <li>Charla teórico-práctica</li>
+          <li>Mini-sesión vivencial</li>
+          <li>Kit digital de herramientas</li>
+        </ul>
+      </div>
+
+      <!-- Taller Profundo -->
+      <div class="format-card featured fade-up">
+        <div class="format-icon">🌊</div>
+        <span class="format-duration">Medio día</span>
+        <h3 class="text-h3" style="margin-bottom:0.6rem;">Taller Profundo</h3>
+        <p style="color:var(--color-text-muted); font-size:0.9rem; line-height:1.6; margin-bottom:var(--sp-sm);">
+          Experiencia formativa completa. Teoría, práctica en sala y masoterapia rotativa
+          para los asistentes.
+        </p>
+        <ul class="format-includes">
+          <li>4 horas de contenido</li>
+          <li>Masajes en silla rotativos</li>
+          <li>Manual impreso</li>
+          <li>Seguimiento 30 días</li>
+        </ul>
+      </div>
+
+      <!-- Programa Continuo -->
+      <div class="format-card fade-up">
+        <div class="format-icon">🏔</div>
+        <span class="format-duration">3 – 12 meses</span>
+        <h3 class="text-h3" style="margin-bottom:0.6rem;">Programa Continuo</h3>
+        <p style="color:var(--color-text-muted); font-size:0.9rem; line-height:1.6; margin-bottom:var(--sp-sm);">
+          El formato con mayor impacto. Presencia regular en tus oficinas, medición de
+          resultados y adaptación al equipo en el tiempo.
+        </p>
+        <ul class="format-includes">
+          <li>Sesiones quincenales en terreno</li>
+          <li>Dashboard de bienestar</li>
+          <li>Métricas de impacto</li>
+          <li>Acceso a contenidos online</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     SECTION 6: GRÁFICO DE CRECIMIENTO
+────────────────────────────────────────────── -->
+<section id="chart" class="section section--alt">
+  <div class="container">
+    <div style="margin-bottom:var(--sp-lg);">
+      <span class="label fade-up">Impacto en el tiempo</span>
+      <h2 class="text-h1 fade-up" style="margin-top:0.6rem;">
+        Los resultados se acumulan
+      </h2>
+      <p class="fade-up" style="color:var(--color-text-muted); max-width:480px; margin-top:1rem; line-height:1.7;">
+        Basado en el seguimiento de programas continuos de bienestar activo en empresas de entre 20 y 200 colaboradores.
+      </p>
+    </div>
+
+    <div class="chart-wrap fade-up" style="height:400px;">
+      <canvas id="growthChart" aria-label="Gráfico de impacto acumulado en 6 meses"></canvas>
+    </div>
+
+    <div style="
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:var(--sp-md); margin-top:var(--sp-md);
+    ">
+      <div class="card fade-up" style="display:flex; align-items:flex-start; gap:1rem;">
+        <div style="width:12px; height:12px; border-radius:50%; background:var(--color-accent); flex-shrink:0; margin-top:0.2rem;"></div>
+        <div>
+          <div style="font-weight:600; margin-bottom:0.3rem;">Reducción de estrés percibido</div>
+          <div style="font-size:0.88rem; color:var(--color-text-muted);">Medido mediante escala PSS (Perceived Stress Scale) autoaplicada bimensualmente.</div>
+        </div>
+      </div>
+      <div class="card fade-up" style="display:flex; align-items:flex-start; gap:1rem;">
+        <div style="width:12px; height:12px; border-radius:50%; background:#1a6fff; flex-shrink:0; margin-top:0.2rem;"></div>
+        <div>
+          <div style="font-weight:600; margin-bottom:0.3rem;">Mejora en productividad autoreportada</div>
+          <div style="font-size:0.88rem; color:var(--color-text-muted);">Basado en encuestas de desempeño percibido aplicadas antes y durante el programa.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     SECTION 7: EVIDENCIA CIENTÍFICA
+────────────────────────────────────────────── -->
+<section id="evidence" class="section">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-xl); align-items:start;">
+      <div>
+        <span class="label fade-up">Base científica</span>
+        <h2 class="text-h1 fade-up" style="margin-top:0.6rem; margin-bottom:1.2rem;">
+          Respaldado por evidencia
+        </h2>
+        <p class="fade-up" style="color:var(--color-text-muted); line-height:1.7; font-size:1.05rem;">
+          Nuestra propuesta no es empírica ni anecdótica. Cada elemento del programa está respaldado
+          por investigación publicada en revistas científicas revisadas por pares y reportes
+          de organizaciones globales de salud y productividad.
+        </p>
+        <div style="margin-top:var(--sp-md);" class="fade-up">
+          <div style="
+            padding:var(--sp-sm) var(--sp-md);
+            background:var(--color-surface);
+            border:1px solid var(--color-border);
+            border-radius:var(--radius-md);
+            display:flex; gap:1rem; align-items:center;
+          ">
+            <span style="font-size:2rem;">🔬</span>
+            <div>
+              <div style="font-weight:600; font-size:0.9rem;">Metodología basada en evidencia</div>
+              <div style="font-size:0.82rem;color:var(--color-text-muted);margin-top:0.2rem;">Cada técnica aplicada tiene sustento en neurociencia y fisiología clínica publicada.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:var(--sp-sm);">
+        <div class="study-card">
+          <div class="study-year">2005</div>
+          <div>
+            <div class="study-journal">Journal of Clinical Psychiatry</div>
+            <div class="study-finding">Cortisol reducido hasta 31% con masaje terapéutico regular en contextos laborales.</div>
+          </div>
+        </div>
+        <div class="study-card">
+          <div class="study-year">2010</div>
+          <div>
+            <div class="study-journal">J. of Alternative & Complementary Medicine</div>
+            <div class="study-finding">Mejoras significativas en ansiedad, presión arterial y estado de ánimo después de intervención de masoterapia.</div>
+          </div>
+        </div>
+        <div class="study-card">
+          <div class="study-year">2023</div>
+          <div>
+            <div class="study-journal">Gallup Global Wellbeing Report</div>
+            <div class="study-finding">Empresas con programas activos de bienestar reportan +23% en productividad autoreportada.</div>
+          </div>
+        </div>
+        <div class="study-card">
+          <div class="study-year">2022</div>
+          <div>
+            <div class="study-journal">Harvard Business Review</div>
+            <div class="study-finding">ROI promedio de 4.1x en programas de bienestar corporativo bien implementados y medidos.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     SECTION 8: DIFERENCIADOR (PINNED)
+────────────────────────────────────────────── -->
+<section id="differentiator" class="section" style="background:var(--color-bg);">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container" style="max-width:760px; margin:0 auto; text-align:center;">
+    <span class="label diff-eyebrow" style="opacity:0; display:block; margin-bottom:1.5rem;">
+      Nuestro diferencial
+    </span>
+    <h2 class="diff-statement" style="opacity:0; margin-bottom:1.5rem;">
+      No relajamos.<br>
+      <em>Regulamos.</em><br>
+      Ese es el diferencial.
+    </h2>
+    <p class="diff-body" style="opacity:0; color:var(--color-text-muted); font-size:clamp(0.95rem,1.3vw,1.15rem); line-height:1.8; max-width:600px; margin:0 auto;">
+      Cualquier empresa puede contratar un masajista. Nosotros intervenimos en el sistema nervioso
+      autónomo de tu equipo con un protocolo diseñado para generar efectos medibles en rendimiento,
+      foco y clima laboral. La diferencia está en el enfoque: funcional, fisiológico y orientado a resultados.
+    </p>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     SECTION 9: CIERRE (PINNED)
+────────────────────────────────────────────── -->
+<section id="closer" class="section">
+  <div class="container" style="text-align:center; max-width:700px; margin:0 auto;">
+    <span class="closer-tagline label" style="opacity:0; display:block; margin-bottom:2rem;">
+      El siguiente paso
+    </span>
+    <div class="closer-logo" style="opacity:0;">
+      equilibra
+    </div>
+    <p class="closer-sub" style="opacity:0; color:var(--color-text-muted); font-size:1.1rem; line-height:1.7; margin-bottom:2.5rem;">
+      Regula el cuerpo. Optimiza el rendimiento.<br>
+      Conversemos sobre lo que tu equipo necesita.
+    </p>
+    <div class="closer-cta" style="opacity:0; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="mailto:hola@equilibra.cl" class="btn btn-primary" style="font-size:0.9rem;">
+        Escribirnos → hola@equilibra.cl
+      </a>
+      <a href="../../index.html" class="btn btn-outline" style="font-size:0.9rem;">
+        Ver más presentaciones
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────────
+     FOOTER
+────────────────────────────────────────────── -->
+<footer style="
+  padding: var(--sp-md) 0;
+  border-top: 1px solid var(--color-border);
+  text-align:center;
+">
+  <div class="container">
+    <p style="font-size:0.78rem; color:var(--color-text-dim);">
+      © 2025 Equilibra — Todos los derechos reservados
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

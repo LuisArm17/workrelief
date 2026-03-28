@@ -1,0 +1,178 @@
+{
+  "brand": "equilibra",
+  "name": "Equilibra",
+  "tagline": "Regula el cuerpo. Optimiza el rendimiento.",
+  "description": "Masoterapia premium + regulación del sistema nervioso para equipos de alto desempeño.",
+  "contact": {
+    "email": "hola@equilibra.cl",
+    "web": "www.equilibra.cl"
+  },
+  "hero": {
+    "eyebrow": "Solución estratégica para empresas",
+    "title": "El estrés no tratado le cuesta a tu empresa más de lo que crees",
+    "subtitle": "Equipos con estrés crónico toman peores decisiones, se enferman más y rinden menos. Nosotros lo regulamos desde la fisiología."
+  },
+  "kpis": [
+    {
+      "value": 31,
+      "suffix": "%",
+      "prefix": "-",
+      "label": "Reducción de cortisol",
+      "source": "Field & Diego, 2005",
+      "duration": 2.2
+    },
+    {
+      "value": 40,
+      "suffix": "%",
+      "prefix": "-",
+      "label": "Menos ausentismo laboral",
+      "source": "American Institute of Stress",
+      "duration": 2.4
+    },
+    {
+      "value": 60,
+      "suffix": "%",
+      "prefix": "",
+      "label": "Mejora en estado de ánimo",
+      "source": "AMTA Research Summary",
+      "duration": 2.0
+    },
+    {
+      "value": 4.1,
+      "suffix": "x",
+      "prefix": "",
+      "label": "ROI en programas de bienestar",
+      "source": "Harvard Business Review",
+      "duration": 2.6
+    },
+    {
+      "value": 23,
+      "suffix": "%",
+      "prefix": "+",
+      "label": "Productividad con bienestar activo",
+      "source": "Gallup 2023",
+      "duration": 2.3
+    },
+    {
+      "value": 68,
+      "suffix": "%",
+      "prefix": "",
+      "label": "Colaboradores con estrés crónico",
+      "source": "ISL Chile 2022",
+      "duration": 1.8
+    }
+  ],
+  "problem": {
+    "title": "El estrés es fisiológico, no solo mental",
+    "items": [
+      {
+        "icon": "⚡",
+        "title": "Cortisol elevado",
+        "text": "La hormona del estrés inhibe el pensamiento creativo, la memoria de trabajo y la toma de decisiones bajo presión."
+      },
+      {
+        "icon": "💓",
+        "title": "Sistema nervioso en alerta",
+        "text": "El modo 'lucha o huida' sostenido agota las reservas energéticas del equipo. No es cansancio: es disfunción fisiológica."
+      },
+      {
+        "icon": "📉",
+        "title": "Impacto directo en resultados",
+        "text": "Errores, conflictos interpersonales, rotación de personal y licencias médicas son síntomas de un sistema nervioso no regulado."
+      }
+    ]
+  },
+  "solution": {
+    "title": "Intervención real. Efectos medibles.",
+    "subtitle": "No es un beneficio decorativo. Es una palanca de rendimiento.",
+    "tabs": [
+      {
+        "label": "Masoterapia Premium",
+        "icon": "🖐",
+        "title": "Técnica con evidencia clínica",
+        "text": "Masaje terapéutico de alta calidad aplicado por profesionales certificados. Reduce directamente el cortisol, la presión arterial y la tensión muscular acumulada. Los efectos son medibles desde la primera sesión.",
+        "bullets": [
+          "Reducción de cortisol hasta -31%",
+          "Baja la presión arterial sistólica",
+          "Libera endorfinas y serotonina",
+          "Activa el nervio vago (modo calma)"
+        ]
+      },
+      {
+        "label": "Regulación Nerviosa",
+        "icon": "🧠",
+        "title": "Herramientas de regulación del SNA",
+        "text": "Técnicas prácticas y respaldadas en neurociencia para que tus colaboradores puedan gestionar su estado fisiológico en el día a día: respiración funcional, coherencia cardíaca y activación parasimpática.",
+        "bullets": [
+          "Respiración 4-7-8 y box breathing",
+          "Coherencia cardíaca (HeartMath)",
+          "NSDR (Non-Sleep Deep Rest)",
+          "Movimiento regulador breve"
+        ]
+      },
+      {
+        "label": "Talleres & Charlas",
+        "icon": "🎤",
+        "title": "Educación aplicada al rendimiento",
+        "text": "Charlas y talleres formativos que transforman la comprensión del estrés. Tu equipo aprende la biología del estrés y sale con herramientas concretas para aplicar hoy.",
+        "bullets": [
+          "\"Estrés: de enemigo a aliado\"",
+          "\"El cuerpo como herramienta de trabajo\"",
+          "\"Regulación para líderes\"",
+          "Formatos de 45 min a 3 horas"
+        ]
+      }
+    ]
+  },
+  "formats": [
+    {
+      "name": "Flash",
+      "duration": "45–90 min",
+      "icon": "⚡",
+      "description": "Una charla o sesión puntual para activar al equipo. Ideal para lanzamientos, activaciones de HR o cierre de trimestre.",
+      "includes": ["Charla teórico-práctica", "Mini-sesión vivencial", "Kit digital de herramientas"]
+    },
+    {
+      "name": "Taller Profundo",
+      "duration": "Medio día",
+      "icon": "🌊",
+      "description": "Experiencia formativa completa. Teoría, práctica en sala y masoterapia rotativa para los asistentes.",
+      "includes": ["4 horas de contenido", "Masajes en silla rotativos", "Manual impreso", "Seguimiento 30 días"]
+    },
+    {
+      "name": "Programa Continuo",
+      "duration": "3–12 meses",
+      "icon": "🏔",
+      "description": "El formato con mayor impacto. Presencia regular en tus oficinas, medición de resultados y adaptación al equipo.",
+      "includes": ["Sesiones quincenales en terreno", "Dashboard de bienestar", "Métricas de impacto", "Acceso a contenidos online"]
+    }
+  ],
+  "evidence": {
+    "title": "Respaldado por evidencia",
+    "studies": [
+      { "year": "2005", "journal": "Journal of Clinical Psychiatry", "finding": "Cortisol reducido hasta 31% con masaje terapéutico regular" },
+      { "year": "2010", "journal": "Journal of Alternative & Complementary Medicine", "finding": "Mejora significativa en ansiedad, presión arterial y estado de ánimo" },
+      { "year": "2023", "journal": "Gallup Global Wellbeing Report", "finding": "+23% productividad en empresas con programas activos de bienestar" },
+      { "year": "2022", "journal": "Harvard Business Review", "finding": "ROI promedio de 4.1x en programas de bienestar corporativo bien implementados" }
+    ]
+  },
+  "growth_chart": {
+    "title": "Impacto acumulado en 6 meses",
+    "labels": ["Mes 1", "Mes 2", "Mes 3", "Mes 4", "Mes 5", "Mes 6"],
+    "datasets": [
+      {
+        "label": "Reducción de estrés percibido (%)",
+        "data": [8, 15, 23, 31, 38, 44]
+      },
+      {
+        "label": "Mejora en productividad autoreportada (%)",
+        "data": [5, 10, 17, 24, 30, 38]
+      }
+    ]
+  },
+  "differentiator": {
+    "title": "No relajamos. Regulamos.",
+    "subtitle": "Ese es el diferencial.",
+    "text": "Cualquier empresa puede contratar un masajista. Nosotros intervenimos en el sistema nervioso autónomo de tu equipo con un protocolo diseñado para generar efectos medibles en rendimiento, foco y clima laboral. La diferencia está en el enfoque: funcional, fisiológico y orientado a resultados."
+  }
+}

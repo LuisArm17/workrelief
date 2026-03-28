@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pitch Decks — Centro de presentaciones</title>
+  <meta name="description" content="Presentaciones comerciales interactivas" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <!-- Shared CSS -->
+  <link rel="stylesheet" href="./shared/css/base.css" />
+
+  <style>
+    body { background: var(--color-bg); min-height: 100vh; }
+
+    .index-hero {
+      min-height: 45vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .index-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 70% 20%, rgba(59,255,216,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(26,111,255,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .index-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(59,255,216,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,255,216,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* Deck cards */
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .deck-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform 0.4s var(--ease-out),
+                  border-color 0.4s var(--ease-out),
+                  box-shadow 0.4s var(--ease-out);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+    }
+    .deck-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--color-border-hover);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .deck-card__cover {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .deck-card__body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .deck-card__tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .deck-card__title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .deck-card__desc {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+    .deck-card__link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.4em;
+      transition: gap 0.2s;
+    }
+    .deck-card:hover .deck-card__link { gap: 0.7em; }
+
+    /* Add new card placeholder */
+    .deck-card--placeholder {
+      border-style: dashed;
+      border-color: var(--color-text-dim);
+      background: transparent;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+      cursor: default;
+    }
+    .deck-card--placeholder:hover {
+      transform: none;
+      box-shadow: none;
+      border-color: var(--color-text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<div class="noise-overlay" aria-hidden="true"></div>
+
+<!-- Nav -->
+<nav class="site-nav scrolled">
+  <div class="nav-logo">pitch<span>decks</span></div>
+</nav>
+
+<!-- Hero -->
+<section class="index-hero">
+  <div class="index-bg" aria-hidden="true"></div>
+  <div class="index-grid" aria-hidden="true"></div>
+  <div class="container">
+    <span class="label" style="display:block;margin-bottom:1rem;">Centro de presentaciones</span>
+    <h1 class="text-h1" style="max-width:580px; margin-bottom:1rem;">
+      Presentaciones interactivas<br>listas para cerrar
+    </h1>
+    <p style="color:var(--color-text-muted); font-size:1.05rem; max-width:480px; line-height:1.7;">
+      Cada presentación es un pitch deck completo con animaciones GSAP, datos dinámicos
+      y diseño adaptado a la marca.
+    </p>
+  </div>
+</section>
+
+<!-- Presentations grid -->
+<section style="padding:var(--sp-lg) 0 var(--sp-xl);">
+  <div class="container">
+    <div class="deck-grid">
+
+      <!-- Equilibra -->
+      <a href="./brands/equilibra/index.html" class="deck-card">
+        <div class="deck-card__cover" style="background:linear-gradient(135deg,#06090d,#0b1d28);">
+          <!-- Visual abstract -->
+          <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.5;">
+            <defs>
+              <radialGradient id="eg1" cx="70%" cy="30%">
+                <stop offset="0%" stop-color="#3bffd8" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#3bffd8" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="eg2" cx="20%" cy="80%">
+                <stop offset="0%" stop-color="#1a6fff" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#1a6fff" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="200" fill="url(#eg1)"/>
+            <rect width="320" height="200" fill="url(#eg2)"/>
+            <circle cx="260" cy="60" r="60" fill="none" stroke="rgba(59,255,216,0.15)" stroke-width="1"/>
+            <circle cx="260" cy="60" r="100" fill="none" stroke="rgba(59,255,216,0.07)" stroke-width="1"/>
+          </svg>
+          <div style="position:relative;text-align:center;">
+            <div style="font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:-0.03em;background:linear-gradient(135deg,#3bffd8,#1a6fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+              equilibra
+            </div>
+            <div style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:0.3rem;">
+              Bienestar Corporativo
+            </div>
+          </div>
+        </div>
+        <div class="deck-card__body">
+          <span class="deck-card__tag" style="color:#3bffd8;">Bienestar · HR · Empresas</span>
+          <div class="deck-card__title">Equilibra</div>
+          <p class="deck-card__desc">
+            Masoterapia premium y regulación del sistema nervioso para equipos de alto desempeño.
+            Reducción de cortisol, mejora en productividad y ROI medible.
+          </p>
+          <span class="deck-card__link" style="color:#3bffd8;">
+            Ver presentación →
+          </span>
+        </div>
+      </a>
+
+      <!-- Placeholder for future brands -->
+      <div class="deck-card deck-card--placeholder">
+        <div style="text-align:center;padding:2rem;">
+          <div style="font-size:2.5rem;margin-bottom:1rem;opacity:0.3;">+</div>
+          <div style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--color-text-dim);">Nueva presentación</div>
+          <div style="font-size:0.82rem;color:var(--color-text-dim);margin-top:0.4rem;">Agrega /brands/tu-marca/</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer style="padding:2rem 0;border-top:1px solid var(--color-border);text-align:center;">
+  <div class="container">
+    <p style="font-size:0.78rem;color:var(--color-text-dim);">
+      Estructura multi-presentación — Deploy en Vercel · Sin build step
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
